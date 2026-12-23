@@ -461,10 +461,10 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.conditional_access_policies : (
-        v.grant_controls == null || (v.grant_controls.authentication_strength_policy_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.grant_controls.authentication_strength_policy_id))))
+        v.grant_controls == null || (v.grant_controls.authentication_strength_policy_id == null || (can(regex("^/?policies/authenticationStrengthPolicies/[^/]+/?$", v.grant_controls.authentication_strength_policy_id))))
       )
     ])
-    error_message = "must be a valid Azure resource ID"
+    error_message = "must be an ID of the form /policies/authenticationStrengthPolicies/{authenticationStrengthPolicyId}"
   }
   validation {
     condition = alltrue([
